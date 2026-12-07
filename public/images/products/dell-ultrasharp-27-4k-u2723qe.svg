@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#EDF0F6"/>
+  <g opacity="0.45">
+    <line x1="0" y1="60" x2="400" y2="60" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="120" x2="400" y2="120" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="180" x2="400" y2="180" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="240" x2="400" y2="240" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="80" y1="0" x2="80" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="160" y1="0" x2="160" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="240" y1="0" x2="240" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="320" y1="0" x2="320" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+  </g>
+  
+      <rect x="92" y="90" width="216" height="130" rx="10" fill="#121826"/>
+      <rect x="101" y="99" width="198" height="110" rx="5" fill="#FFFFFF"/>
+      <rect x="114" y="112" width="70" height="84" rx="6" fill="#EDF0F6"/>
+      <rect x="194" y="112" width="92" height="84" rx="6" fill="#1B4DFF" opacity="0.12"/>
+      <polyline points="204,178 224,158 246,166 274,128" stroke="#1B4DFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="188" y="220" width="24" height="28" fill="#5A6478"/>
+      <rect x="148" y="246" width="104" height="10" rx="5" fill="#121826"/>
+  <text x="24" y="280" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Dell</text>
+  <text x="376" y="280" text-anchor="end" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">U2723QE 4K</text>
+</svg>

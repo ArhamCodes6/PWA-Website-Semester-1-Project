@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#EDF0F6"/>
+  <g opacity="0.45">
+    <line x1="0" y1="60" x2="400" y2="60" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="120" x2="400" y2="120" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="180" x2="400" y2="180" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="240" x2="400" y2="240" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="80" y1="0" x2="80" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="160" y1="0" x2="160" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="240" y1="0" x2="240" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="320" y1="0" x2="320" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+  </g>
+  
+      <rect x="88" y="122" width="224" height="104" rx="28" fill="#121826"/>
+      <rect x="88" y="122" width="42" height="104" rx="22" fill="#FFFFFF" stroke="#121826" stroke-width="4"/>
+      <rect x="270" y="122" width="42" height="104" rx="22" fill="#FFFFFF" stroke="#121826" stroke-width="4"/>
+      <rect x="138" y="132" width="124" height="84" rx="6" fill="#FFFFFF"/>
+      <rect x="148" y="142" width="104" height="64" rx="4" fill="#C94A1A" opacity="0.14"/>
+      <circle cx="109" cy="158" r="9" fill="#121826"/>
+      <circle cx="291" cy="186" r="9" fill="#121826"/>
+      <circle cx="291" cy="152" r="5" fill="#C94A1A"/>
+  <text x="24" y="280" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Nintendo</text>
+  <text x="376" y="280" text-anchor="end" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Switch OLED</text>
+</svg>

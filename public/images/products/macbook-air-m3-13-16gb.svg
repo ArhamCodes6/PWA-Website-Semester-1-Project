@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#EDF0F6"/>
+  <g opacity="0.45">
+    <line x1="0" y1="60" x2="400" y2="60" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="120" x2="400" y2="120" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="180" x2="400" y2="180" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="240" x2="400" y2="240" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="80" y1="0" x2="80" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="160" y1="0" x2="160" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="240" y1="0" x2="240" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="320" y1="0" x2="320" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+  </g>
+  
+      <rect x="106" y="96" width="188" height="124" rx="12" fill="#121826"/>
+      <rect x="115" y="105" width="170" height="106" rx="6" fill="#FFFFFF"/>
+      <rect x="128" y="120" width="76" height="10" rx="4" fill="#121826"/>
+      <rect x="128" y="138" width="52" height="7" rx="3" fill="#CBD3E1"/>
+      <polyline points="130,192 166,174 198,182 232,148 268,136" stroke="#1B4DFF" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="268" cy="136" r="6" fill="#1B4DFF"/>
+      <path d="M84 226 H316 L306 240 H94 Z" fill="#CBD3E1" stroke="#121826" stroke-width="3"/>
+      <rect x="178" y="226" width="44" height="5" rx="2" fill="#5A6478"/>
+  <text x="24" y="280" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Apple</text>
+  <text x="376" y="280" text-anchor="end" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">MacBook Air M3</text>
+</svg>

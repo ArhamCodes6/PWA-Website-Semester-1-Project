@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1B4DFF" />
+  <meta
+    name="description"
+    content="PriceTrail — Compare retailer prices side by side, inspect 30/60/90-day price history to verify real discounts, manage watchlists, and receive price-drop alerts."
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="PriceTrail" />
+  <title>PriceTrail — Track prices. Compare stores. Buy smarter.</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to content</a>
+
+  <!-- Top Utility Command Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#/discover" class="brand" aria-label="PriceTrail home">
+        <img src="/icons/icon.svg" alt="" width="30" height="30" class="brand-mark" />
+        <span class="brand-wordmark">PriceTrail</span>
+      </a>
+
+      <form class="global-search" id="global-search-form" role="search" aria-label="Search products">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+          <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <input
+          type="search"
+          id="global-search-input"
+          placeholder="Search products, brands, or stores"
+          autocomplete="off"
+          aria-label="Search products, brands, or stores"
+        />
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </form>
+
+      <nav class="primary-nav" aria-label="Primary workspace navigation">
+        <a href="#/discover" class="nav-pill" data-route="discover">Discover</a>
+        <a href="#/watchlist" class="nav-pill" data-route="watchlist">
+          <span>Watchlist</span>
+          <span class="nav-count" id="nav-watchlist-count" hidden>0</span>
+        </a>
+        <a href="#/alerts" class="nav-pill" data-route="alerts">
+          <span>Alerts</span>
+          <span class="nav-count nav-count-hit" id="nav-alerts-count" hidden>0</span>
+        </a>
+      </nav>
+
+      <div class="topbar-right">
+        <button
+          type="button"
+          class="status-pill"
+          id="btn-offline-diagnostics"
+          title="View Service Worker, cache, and offline sync status"
+        >
+          <span class="status-dot" id="conn-dot"></span>
+          <span id="conn-label">Online</span>
+        </button>
+
+        <button type="button" class="btn btn-cobalt btn-sm" id="btn-install-pwa" hidden>
+          Install app
+        </button>
+
+        <button type="button" class="btn btn-outline btn-sm" id="btn-account">
+          Sign in
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Offline / Sync Status Banner -->
+  <div class="offline-ribbon" id="offline-ribbon" role="status" aria-live="polite" hidden>
+    <div class="offline-ribbon-inner">
+      <div class="offline-ribbon-text">
+        <strong id="offline-ribbon-title">Offline mode active</strong>
+        <span id="offline-ribbon-detail">
+          Showing cached catalog and IndexedDB data via Service Worker. Watchlist and alert edits will sync when you reconnect.
+        </span>
+      </div>
+      <div class="offline-ribbon-actions">
+        <button type="button" class="btn btn-xs btn-outline-light" id="btn-ribbon-diagnostics">
+          Inspect cache
+        </button>
+        <button type="button" class="btn btn-xs btn-white" id="btn-ribbon-sync" hidden>
+          Sync now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Main Workspace -->
+  <main id="app-main" class="app-main" tabindex="-1">
+    <div class="initial-loader" id="initial-loader">
+      <div class="loader-bar"></div>
+      <p>Loading catalog and 90-day price history...</p>
+    </div>
+  </main>
+
+  <!-- Subtle Structural Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-brand">
+        <strong>PriceTrail</strong>
+        <span>Track prices. Compare stores. Buy smarter.</span>
+      </div>
+      <div class="footer-meta">
+        <div class="currency-switch" role="group" aria-label="Display currency">
+          <button type="button" class="currency-btn is-active" data-currency-choice="AED">AED</button>
+          <button type="button" class="currency-btn" data-currency-choice="USD">USD</button>
+        </div>
+        <button type="button" class="footer-link-btn" id="btn-footer-diagnostics">
+          Offline &amp; PWA diagnostics
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (Sign In / Create Account / Demo Account) -->
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="auth-modal-title">Sign in to PriceTrail</h2>
+          <p class="modal-sub">Keep a private watchlist, edit notes, and receive target-price alerts.</p>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="auth-modal" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" data-auth-mode="login" role="tab" aria-selected="true">
+          Sign in
+        </button>
+        <button type="button" class="auth-tab" data-auth-mode="register" role="tab" aria-selected="false">
+          Create account
+        </button>
+      </div>
+
+      <form id="auth-form" class="stack-md" novalidate>
+        <div class="field" id="auth-name-field" hidden>
+          <label for="auth-name">Full name</label>
+          <input type="text" id="auth-name" name="name" placeholder="Arham Qazi" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="auth-email">Email address</label>
+          <input type="email" id="auth-email" name="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input
+            type="password"
+            id="auth-password"
+            name="password"
+            placeholder="Minimum 6 characters"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <p class="form-error" id="auth-error" hidden></p>
+        <button type="submit" class="btn btn-cobalt btn-block" id="auth-submit-btn">
+          Sign in
+        </button>
+      </form>
+
+      <div class="modal-divider"><span>Quick evaluation</span></div>
+
+      <div class="demo-box">
+        <div>
+          <strong>Demo shopper account</strong>
+          <p>Pre-loaded with 4 tracked products, notes, and active/triggered price alerts.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-demo-login">
+          Use demo account
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline & PWA Proof Diagnostics Drawer -->
+  <div class="modal-backdrop" id="diagnostics-modal" hidden>
+    <div class="modal-panel modal-panel-wide" role="dialog" aria-modal="true" aria-labelledby="diag-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="diag-title">Offline mode &amp; PWA diagnostics</h2>
+          <p class="modal-sub">Verify Service Worker caching, IndexedDB storage, and hybrid API health.</p>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="diagnostics-modal" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <div id="diagnostics-body" class="diagnostics-body">
+        <p class="muted">Inspecting local caches and database...</p>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-precache-all">
+          Pre-cache all charts for Airplane Mode
+        </button>
+        <button type="button" class="btn btn-cobalt btn-sm" id="btn-sync-queue-now">
+          Sync offline changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Profile Modal (when signed in) -->
+  <div class="modal-backdrop" id="profile-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="profile-title">Account</h2>
+          <p class="modal-sub" id="profile-email-sub"></p>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="profile-modal" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <div class="profile-summary" id="profile-summary"></div>
+
+      <div class="profile-currency-row">
+        <div>
+          <strong>Display currency</strong>
+          <p class="muted" style="font-size:0.8rem;">Saved to your account preferences</p>
+        </div>
+        <div class="currency-switch" role="group" aria-label="Account display currency">
+          <button type="button" class="currency-btn is-active" data-currency-choice="AED">AED</button>
+          <button type="button" class="currency-btn" data-currency-choice="USD">USD</button>
+        </div>
+      </div>
+
+      <div class="stack-sm">
+        <button type="button" class="btn btn-outline btn-block" id="btn-profile-push">
+          Enable push notifications
+        </button>
+        <button type="button" class="btn btn-outline btn-block" id="btn-profile-diagnostics">
+          Open offline &amp; PWA diagnostics
+        </button>
+        <button type="button" class="btn btn-danger-outline btn-block" id="btn-sign-out">
+          Sign out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Locally Vendored Chart.js (100% Airplane Mode Safe) -->
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

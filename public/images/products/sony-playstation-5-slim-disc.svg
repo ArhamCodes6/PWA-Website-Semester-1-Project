@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#EDF0F6"/>
+  <g opacity="0.45">
+    <line x1="0" y1="60" x2="400" y2="60" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="120" x2="400" y2="120" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="180" x2="400" y2="180" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="240" x2="400" y2="240" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="80" y1="0" x2="80" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="160" y1="0" x2="160" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="240" y1="0" x2="240" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="320" y1="0" x2="320" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+  </g>
+  
+      <path d="M168 86 L232 94 L224 252 L176 252 Z" fill="#121826"/>
+      <path d="M152 84 C164 140 162 204 156 252 H174 L176 92 Z" fill="#FFFFFF" stroke="#121826" stroke-width="4"/>
+      <path d="M248 84 C236 140 238 204 244 252 H226 L224 92 Z" fill="#FFFFFF" stroke="#121826" stroke-width="4"/>
+      <line x1="175" y1="100" x2="175" y2="238" stroke="#1B4DFF" stroke-width="4" stroke-linecap="round"/>
+      <rect x="144" y="252" width="112" height="8" rx="4" fill="#5A6478"/>
+  <text x="24" y="280" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Sony</text>
+  <text x="376" y="280" text-anchor="end" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">PS5 Slim 1TB</text>
+</svg>

@@ -1,0 +1,6 @@
+node_modules/
+.env
+.vapid-keys.json
+*.log
+.DS_Store
+Thumbs.db

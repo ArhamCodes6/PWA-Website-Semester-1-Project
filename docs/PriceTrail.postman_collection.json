@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "PriceTrail PWA REST API",
+    "_postman_id": "8e1d4a74-3b9b-4962-b10f-pricetrail2026",
+    "description": "Complete REST API collection for PriceTrail (Auth, Hybrid Catalog & Multi-Retailer History, Watchlist CRUD, Price Alerts, Web Push, and Health).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "productSlug", "value": "sony-wh-1000xm5-headphones" },
+    { "key": "watchlistId", "value": "" },
+    { "key": "alertId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "System & PWA",
+      "item": [
+        {
+          "name": "Health & Diagnostics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "Web App Manifest",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/manifest.json"
+          }
+        },
+        {
+          "name": "Service Worker Script",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sw.js"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth & Preferences",
+      "item": [
+        {
+          "name": "Demo Account Sign In",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) pm.collectionVariables.set('token', res.token);",
+                  "pm.test('Returns JWT token', () => pm.expect(res.token).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/demo"
+          }
+        },
+        {
+          "name": "Register New User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arham Qazi\",\n  \"email\": \"shopper@pricetrail.app\",\n  \"password\": \"Shopper123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@pricetrail.app\",\n  \"password\": \"Demo1234!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Update Currency Preference (AED / USD)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/preferences"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalog & Hybrid Data Layer",
+      "item": [
+        {
+          "name": "List / Search / Filter / Sort Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?category=Audio&sort=discount"
+          }
+        },
+        {
+          "name": "Catalog Filter Metadata",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/meta"
+          }
+        },
+        {
+          "name": "Product Detail + 30/60/90d Per-Retailer History",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/{{productSlug}}"
+          }
+        },
+        {
+          "name": "Dedicated Price History Window",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/{{productSlug}}/history?days=60"
+          }
+        },
+        {
+          "name": "Trigger Hybrid External API Sync",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/products/sync-external"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Watchlist CRUD",
+      "item": [
+        {
+          "name": "Get Watchlist",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/watchlist"
+          }
+        },
+        {
+          "name": "Add Product to Watchlist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.item && res.item._id) pm.collectionVariables.set('watchlistId', res.item._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productSlug\": \"{{productSlug}}\",\n  \"notes\": \"Buy during White Friday offers\",\n  \"targetPrice\": 920\n}"
+            },
+            "url": "{{baseUrl}}/api/watchlist"
+          }
+        },
+        {
+          "name": "Update Watchlist Notes & Target",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Updated target after 90-day check\",\n  \"targetPrice\": 900\n}"
+            },
+            "url": "{{baseUrl}}/api/watchlist/{{watchlistId}}"
+          }
+        },
+        {
+          "name": "Remove Watchlist Item",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/watchlist/{{watchlistId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Price Alerts & Web Push",
+      "item": [
+        {
+          "name": "Get Price Alerts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/alerts"
+          }
+        },
+        {
+          "name": "Create Target Price Alert",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.alert && res.alert._id) pm.collectionVariables.set('alertId', res.alert._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productSlug\": \"{{productSlug}}\",\n  \"targetPrice\": 850\n}"
+            },
+            "url": "{{baseUrl}}/api/alerts"
+          }
+        },
+        {
+          "name": "Run Live Price Check Job",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/alerts/check-now"
+          }
+        },
+        {
+          "name": "Simulate Price Drop (Triggers Alert & Push)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/alerts/{{alertId}}/simulate-drop"
+          }
+        },
+        {
+          "name": "Get VAPID Public Key",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/push/vapid-public-key"
+          }
+        },
+        {
+          "name": "Delete Price Alert",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/alerts/{{alertId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

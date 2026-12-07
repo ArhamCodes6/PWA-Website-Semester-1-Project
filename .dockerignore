@@ -1,0 +1,7 @@
+node_modules
+.env
+.vapid-keys.json
+.git
+*.log
+tests
+docs

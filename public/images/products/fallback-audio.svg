@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#EDF0F6"/>
+  <g opacity="0.45">
+    <line x1="0" y1="60" x2="400" y2="60" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="120" x2="400" y2="120" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="180" x2="400" y2="180" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="0" y1="240" x2="400" y2="240" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="80" y1="0" x2="80" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="160" y1="0" x2="160" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="240" y1="0" x2="240" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+    <line x1="320" y1="0" x2="320" y2="300" stroke="#DCE1EB" stroke-width="1"/>
+  </g>
+  
+      <path d="M132 184 C132 104 268 104 268 184" stroke="#121826" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M142 184 C142 118 258 118 258 184" stroke="#1B4DFF" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.5"/>
+      <rect x="112" y="166" width="38" height="76" rx="18" fill="#121826"/>
+      <rect x="122" y="178" width="12" height="52" rx="6" fill="#2A354D"/>
+      <rect x="250" y="166" width="38" height="76" rx="18" fill="#121826"/>
+      <rect x="266" y="178" width="12" height="52" rx="6" fill="#2A354D"/>
+      <circle cx="131" cy="204" r="6" fill="#1B4DFF"/>
+      <circle cx="269" cy="204" r="6" fill="#1B4DFF"/>
+  <text x="24" y="280" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">PriceTrail</text>
+  <text x="376" y="280" text-anchor="end" fill="#5A6478" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Audio</text>
+</svg>
